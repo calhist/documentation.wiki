@@ -10,7 +10,7 @@ The digital images in CHS's Flickr Commons account have descriptive metadata of 
 
 Download Flickr metadata using Python script found here, and follow these instructions on getting Flickr API key, API secret, and userID: http://huntertrek.com/wp/2009/07/27/flickr-metadata-downloader-in-python/
 
-See also: http://drewtarvin.com/business/export-flickr-metadata-csv-file/
+See also: http://drewtarvin.com/business/export-flickr-metadata-csv-file/   
 See this solution to authentication error that may occur: https://github.com/jmahmood/Flickr-Cli/issues/7
 
 Run the script:
