@@ -60,6 +60,6 @@ You may opt to do some item-level cataloging at this point.
 
 ## Next Steps
 
-To Export your data as MODS XML, [follow the steps outlined here](https://github.com/calhist/documentation/wiki/Spreadsheet-Data-to-MODS-XML).
+To Export your data as MODS XML, [follow the steps outlined here](https://github.com/calhist/documentation/wiki/Spreadsheet-Data-to-MODS-XML#export-as-one-big-mods-file).
 
 To kick off the digital preservation workflow and create batches for Islandora ingest, [follow the steps here](https://github.com/calhist/dam_workflow_scripts).
