@@ -1,4 +1,4 @@
-We can use the [Islandora Find & Replace](https://github.com/contentmath/islandora_find_replace) module to add, replace, or remove text from objects' MODS records and other datastreams.
+_We can use the [Islandora Find & Replace](https://github.com/contentmath/islandora_find_replace) module to add, replace, or remove text from objects' MODS records and other datastreams._
 
 ## Example
 
