@@ -20,13 +20,13 @@ Let's get MODS datastreams for all objects with Wagner, Anton as the creator.
 
 For your query value, you can do a search in Islandora, then copy and paste the relevant part of the URL.
 
-[screenshot w/ highlighted URL]
+![Search page with query value highlighted](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2016_36_19.png)
 
 drush -u 1 islandora_datastream_export --target/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS
 
 If your query is valid, you'll see the datastreams start to export to the remote directory.
 
-[screenshot]
+![Datastream Exporter screenshot](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2016_33_46.png)
 
 ### Download MODS datastreams
 
@@ -38,7 +38,7 @@ pscp -P 60222 -r user@chs.dgicloud.com:/tmp c:\mods
 
 The value after -P is your port number, the -r indicates that we want copy the directory recursively (i.e., copy the entire directory), then we have our user name and the remote directory, and finally the local directory where you want the files copied to.
 
-[screenshot]
+![copy to local machine screenshot](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2016_34_03.png)
 
 ### Edit MODS datastreams
 
