@@ -56,4 +56,4 @@ Now we'll copy the new MODS records back to the remote server by rearranging our
 
 Connect to Islandora server via SSH.
 
-tk
+`drush -u 1 islandora_datastream_replace --dsid=MODS --source=/tmp --namespace=islandora`
