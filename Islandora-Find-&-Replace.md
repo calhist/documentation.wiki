@@ -6,7 +6,7 @@ In several of our collections, the rightsstatements.org URI in the MODS <accessC
 
 We used Find & Replace to insert this trailing slash across these collections, and then regenerated the Dublin Core datastream using [Islandora Batch Derivative Trigger](https://github.com/qadan/islandora_batch_derivative_trigger).
 
-[screenshot 1]
+![Islandora FInd & Replace screenshot](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2012_29_06-Find%20&%20Replace%20_%20CHS.png)
 
 Go to the Islandora menu, then Islandora Utility Modules > Find & Replace.
 
