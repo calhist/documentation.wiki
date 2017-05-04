@@ -1,0 +1,57 @@
+_Hopefully our MODS records are so flawless that you'll never have to follow this procedure. And for minor edits, you can use Islandora Find & Replace. But since we're running through this procedure to do cleanup on the two initial Islandora collections, we're documenting it here for posterity._
+
+## Tools
+
+We're using PuTTY on a Windows machine, and two drush modules: [Islandora Datastream Exporter](https://github.com/Islandora-Labs/islandora_datastream_exporter) and [Islandora Datastream Replace](https://github.com/pc37utn/islandora_datastream_replace).
+
+## Procedure
+
+### Export MODS datastreams
+
+Connect to Islandora server via SSH.
+
+Following the instructions on the module repo page, type a command like so:
+
+drush -u 1 islandora_datastream_export --target=/tmp/mods --query=YOUR_QUERY --dsid=MODS
+
+Example:
+
+Let's get MODS datastreams for all objects with Wagner, Anton as the creator.
+
+For your query value, you can do a search in Islandora, then copy and paste the relevant part of the URL.
+
+[screenshot w/ highlighted URL]
+
+drush -u 1 islandora_datastream_export --target/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS
+
+If your query is valid, you'll see the datastreams start to export to the remote directory.
+
+[screenshot]
+
+### Download MODS datastreams
+
+Open a Command Prompt, navigate to your PuTTY directory, possibly C:\Program Files (x86)\PuTTY.
+
+Use pscp.exe to copy MODS XML from remote server to local machine like so:
+
+pscp -P 60222 -r user@chs.dgicloud.com:/tmp c:\mods
+
+The value after -P is your port number, the -r indicates that we want copy the directory recursively (i.e., copy the entire directory), then we have our user name and the remote directory, and finally the local directory where you want the files copied to.
+
+[screenshot]
+
+### Edit MODS datastreams
+
+Do your magic here. You might opt to use Python and lxml to walk through the XML tree and write values to CSV, then do some spreadsheet wizardry, maybe in OpenRefine, then export back out to XML.
+
+## Upload MODS datastreams
+
+Now we'll copy the new MODS records back to the remote server by rearranging our download command:
+
+pscp -P 60222 -r c:\mods -r user@chs.dgicloud.com:/tmp
+
+### Replace MODS datastreams
+
+Connect to Islandora server via SSH.
+
+tk
