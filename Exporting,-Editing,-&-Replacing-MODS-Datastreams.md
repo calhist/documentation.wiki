@@ -44,7 +44,7 @@ The value after -P is your port number, the -r indicates that we want copy the d
 
 Do your magic here. You might opt to use Python and lxml to walk through the XML tree and write values to CSV, then do some spreadsheet wizardry, maybe in OpenRefine, then export back out to XML.
 
-## Upload MODS datastreams
+### Upload MODS datastreams
 
 Now we'll copy the new MODS records back to the remote server by rearranging our download command:
 
