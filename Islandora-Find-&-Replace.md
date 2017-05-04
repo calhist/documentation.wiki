@@ -22,7 +22,7 @@ Similarly, be careful with your replacement text.
 
 Click Find objects.
 
-[screenshot 2]
+![Islandora Find & Replace screenshot](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2012_30_07-Find%20%26%20Replace%20Text%20_%20CHS.png)
 
 You'll get a page of search results showing the title of each object. You'll probably want to select all; then click Replace String.
 
@@ -32,7 +32,7 @@ View the MODS datastreams for a few objects to confirm the replace worked as exp
 
 Now that the MODS datastream has been updated, you'll want to regenerate the Dublin Core datastream.
 
-[screenshot 3]
+![Islandora Regenerate DC metadata screenshot](https://github.com/calhist/documentation/blob/master/screenshots/2017-05-04%2012_33_40-Views%20of%20Los%20Angeles%2C%20California%20_%20CHS.png)
 
 For each collection in question, navigate to the collection, click Manage > Collection, then Regenerate child DC metadata on the left sidebar. Then click Regenerate DC metadata for all collection objects.
 
