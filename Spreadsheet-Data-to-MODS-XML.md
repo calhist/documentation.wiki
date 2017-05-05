@@ -20,7 +20,7 @@ Check for collection information in CHS [finding aids in OAC](http://www.oac.cdl
 
 ## Setting up your spreadsheet
 
-Grab our column headers here: https://gist.github.com/calhist/f3ce4947425030c65f5e024ef718b83f
+Grab our column headers here: https://github.com/calhist/mods_xml/blob/master/mods_column_headers.csv
 
 You may wish to work in Excel for a while, before moving to OpenRefine.
 
@@ -36,7 +36,7 @@ Once your data is all clean and shiny, you're ready to export.
 
 In OpenRefine, go to Export > Templating
 
-Set up the template using the latest version of our OpenRefine MODS template: https://gist.github.com/calhist/51ef1927335105f980a081d711793886
+Set up the template using the latest version of our OpenRefine MODS template: https://github.com/calhist/mods_xml/blob/master/openrefine_mods_template.xml
 
 Save the export as "source.xml"
 
