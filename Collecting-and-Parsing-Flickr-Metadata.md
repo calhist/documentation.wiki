@@ -52,7 +52,7 @@ Repeat this step, with edits where necessary, for all of the metadata fields con
 * Online Finding Aid
 * General note(s)
 
-Flesh out the rest of the spreadsheet by adding columns for all remaining MODS tags and attributes. Here's a CSV file with our column headings: https://gist.github.com/calhist/f3ce4947425030c65f5e024ef718b83f
+Flesh out the rest of the spreadsheet by adding columns for all remaining MODS tags and attributes. Here's a CSV file with our column headings: https://github.com/calhist/mods_xml/blob/master/mods_column_headers.csv
 
 Make sure the metadata is complete! There may be good metadata in PastPerfect, the CHS OPAC, finding aids in OAC, etc.
 
