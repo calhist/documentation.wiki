@@ -44,16 +44,19 @@ The value after -P is your port number, the -r indicates that we want copy the d
 
 ### Edit MODS datastreams
 
-Do your magic here. You might opt to use Python and lxml to walk through the XML tree and write values to CSV, then do some spreadsheet wizardry, maybe in OpenRefine, then export back out to XML.
+Do your magic here. You might opt to use Python and lxml to walk through the XML tree and write values to JSON, then do some spreadsheet wizardry in OpenRefine, then export back out to XML.
+
+See an XML-to-JSON script here: https://github.com/calhist/mods_xml/blob/master/mods2json.py
+Spreadsheet to MODS XML documentation here: https://github.com/calhist/documentation/wiki/Spreadsheet-Data-to-MODS-XML
 
 ### Upload MODS datastreams
 
 Now we'll copy the new MODS records back to the remote server by rearranging our download command:
 
-`pscp -P 60222 -r c:\mods -r user@chs.dgicloud.com:/tmp`
+`pscp -P 60222 -r c:\mods\clean user@chs.dgicloud.com:/tmp`
 
 ### Replace MODS datastreams
 
 Connect to Islandora server via SSH.
 
-`drush -u 1 islandora_datastream_replace --dsid=MODS --source=/tmp --namespace=islandora`
+`drush -u 1 islandora_datastream_replace --dsid=MODS --source=/tmp/clean --namespace=islandora`
