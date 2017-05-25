@@ -24,7 +24,7 @@ For your query value, you can do a search in Islandora, then copy and paste the 
 
 Here's our command for the Wagner images:
 
-`drush -u 1 islandora_datastream_export --target/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS`
+     drush -u 1 islandora_datastream_export --target/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS
 
 If your query is valid, you'll see the datastreams start to export to the remote directory.
 
@@ -36,7 +36,7 @@ Open a Command Prompt, navigate to your PuTTY directory, possibly C:\Program Fil
 
 Use pscp.exe to copy MODS XML from remote server to local machine like so:
 
-`pscp -P 60222 -r user@chs.dgicloud.com:/tmp c:\mods`
+     pscp -P 60222 -r user@chs.dgicloud.com:/tmp c:\mods
 
 The value after -P is your port number, the -r indicates that we want copy the directory recursively (i.e., copy the entire directory), then we have our user name and the remote directory, and finally the local directory where you want the files copied to.
 
@@ -53,10 +53,26 @@ Spreadsheet to MODS XML documentation here: https://github.com/calhist/documenta
 
 Now we'll copy the new MODS records back to the remote server by rearranging our download command:
 
-`pscp -P 60222 -r c:\mods\clean user@chs.dgicloud.com:/tmp`
+     pscp -P 60222 -r c:\mods\clean user@chs.dgicloud.com:/tmp
 
 ### Replace MODS datastreams
 
 Connect to Islandora server via SSH.
 
-`drush -u 1 islandora_datastream_replace --dsid=MODS --source=/tmp/clean --namespace=islandora`
+     drush -u 1 islandora_datastream_replace --dsid=MODS --source=/tmp/clean --namespace=islandora
+
+### Reindex Fedora
+
+After you update the MODS datastreams, you will need to restart Tomcat and run a re-index on Fedora. 
+
+To do this, run the following command: 
+
+     curl -u fedoraAdmin:password "http://localhost:8080/fedoragsearch/rest?operation=updateIndex&action=fromFoxmlFiles&value="
+
+### Regenerate Dublin Core
+
+You may also need to regenerate your Dublin Core datastreams to reflect the changes in the MODS records.
+
+To accomplish this we're using the contrib module [Islandora Batch Derivative Trigger](https://github.com/qadan/islandora_batch_derivative_trigger).
+
+Navigate to the collection with the updated MODS, go to the Manage tab, then Collections, then Regenerate DC child metadata. Choose the proper content model from the dropdown, and regenerate all.
