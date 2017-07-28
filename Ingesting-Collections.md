@@ -45,6 +45,8 @@ Under Conditions, click on Islandora Collection Membership and select the new co
 
 Once bags have been copied to production, SSH into the production server, `CHS-ISL001`, navigate to `/data/quarantine` and run the create-batch.sh script
 
+#### Cheatsheet
+
     $ create-batch.sh -i collection_name.bags -c islandora:1234 -m islandora:sp_large_image_cmodel
 
 ### Process the batch
