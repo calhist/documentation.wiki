@@ -64,3 +64,19 @@ Once assets have been ingested, find a good representative thumbnail image for t
 ### Regenerate DC datastream
 
 Go to new collection, Manage > Collection > Regenerate child DC metadata > Regenerate DC metadata for all collection objects
+
+### Validate bags on Archive server
+
+Make sure the bags were successfully copied to the Archive server. 
+
+SSH into `CHS-ISL003` and navigate to `/data`
+
+Run:
+
+    $ validate-bags.sh -i collection_name.bags
+
+Look for any errors. If you do see an error, go back to the `copy-to-archive.sh` step and repeat.
+
+### Cleanup
+
+Once assets are ingested in Production and successfully validated on the Archive server, we can delete them from the Quarantine server to free up space for the next collection. You can do this right from the OwnCloud UI.
