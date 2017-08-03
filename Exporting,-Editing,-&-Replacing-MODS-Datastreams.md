@@ -24,7 +24,7 @@ For your query value, you can do a search in Islandora, then copy and paste the 
 
 Here's our command for the Wagner images:
 
-     drush -u 1 islandora_datastream_export --target/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS
+     drush -u 1 islandora_datastream_export --target=/tmp/mods --query=mods_name_personal_creator_namePart_ms%3AWagner%2C%5C%20Anton --dsid=MODS
 
 If your query is valid, you'll see the datastreams start to export to the remote directory.
 
