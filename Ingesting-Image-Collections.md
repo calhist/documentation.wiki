@@ -2,9 +2,9 @@
 
 Upload images and MODS to "quarantine" server `CHS-ISL002`, preferably via the OwnCloud UI.
 
-Image folder should be named like the prefix of the digital IDs, e.g., `PC_RM_Stereos`; `PC_008`
+Image folder should be named like the prefix of the digital IDs, e.g., `PC-RM-Stereos`; `PC-008`
 
-MODS folder should be named similarly, but with ".MODS" appended to the end, e.g., `PC_RM_Stereos.MODS`; `PC_008.MODS`
+MODS folder should be named similarly, but with ".MODS" appended to the end, e.g., `PC-RM-Stereos.MODS`; `PC-008.MODS`
 
 ### Create bags
 
