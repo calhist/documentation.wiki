@@ -48,7 +48,7 @@ Find the XML clean-and-split script here: https://github.com/calhist/xml_splitte
 
 Run xml_split.py on the source.xml file. It's easiest if they're in the same directory:
 
-`python.exe xml_split.py`
+`python xml_split.py`
 
 This produces an intermediate file called clean.xml, then splits that up into individual MODS files with filenames based on the object ID. The resulting XML files should be well-formed, clean, and pretty-printed.
 
