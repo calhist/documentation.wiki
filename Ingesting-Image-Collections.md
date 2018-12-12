@@ -25,13 +25,13 @@ In Islandora, create a new collection at the top-level of the repository: http:/
 
 Go to Manage, then click **+ Add an object to this Collection**
 
-Leave Collection PID blank -- it will be assigned the next PID available, e.g., islandora:1234
+Complete Collection PID as namespace:collection, where namespace = chs. For example, for the California Agriculture collection, enter chs:agriculture.
 
 Uncheck "Inherit collection policy?" and select the Allowable content models you which to set for this collection. Usually it will be "islandora:sp_large_image_cmodel ~ Islandora Large Image Content Model"
 
 Click Next, then Next again.
 
-Enter metadata for collection and save. Make a note of the islandora PID of this new collection. You'll need that when creating an ingest batch.
+Enter metadata for collection and save. Make a note of the PID of this new collection. You'll need that when creating an ingest batch.
 
 ### Set metadata display
 
@@ -47,7 +47,7 @@ Once bags have been copied to production, SSH into the production server, `CHS-I
 
 #### Cheatsheet
 
-    $ create-batch.sh -i collection_name.bags -c islandora:1234 -m islandora:sp_large_image_cmodel
+    $ create-batch.sh -i collection_name.bags -c chs:collection_name -m islandora:sp_large_image_cmodel
 
 ### Process the batch
 
