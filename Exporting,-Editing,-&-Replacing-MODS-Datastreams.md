@@ -2,7 +2,7 @@ _Hopefully our MODS records are so amazingly impeccable and flawless that you'll
 
 ## Tools
 
-We're two drush modules for this procedure: [Islandora Datastream Exporter](https://github.com/Islandora-Labs/islandora_datastream_exporter) and [Islandora Datastream Replace](https://github.com/pc37utn/islandora_datastream_replace).
+There are two drush modules for this procedure: [Islandora Datastream Exporter](https://github.com/Islandora-Labs/islandora_datastream_exporter) and [Islandora Datastream Replace](https://github.com/pc37utn/islandora_datastream_replace).
 
 We'll be using our OwnCloud UI for uploading and downloading files, but you could also use a command-line utility like pscp.exe.
 
