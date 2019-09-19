@@ -1,14 +1,14 @@
 ### Upload files
 
-Upload assets and MODS files to the input bucket, `704869648062-input`, preferably via AWS S3 Management Console, at `https://s3.console.aws.amazon.com/s3/buckets/704869648062-input/?region=us-west-1`
+Upload assets and MODS files to the input bucket, `704869648062-input`, preferably via AWS S3 Management Console.
 
 Image folder should be named like the prefix of the digital IDs, e.g., `PC-RM-Stereos`; `PC-008`
 
 MODS folder should be named similarly, but with ".MODS" appended to the end, e.g., `PC-RM-Stereos.MODS`; `PC-008.MODS`
 
-### Create bags
+### Bags are created
 
-Once files are uploaded, SSH into `CHS-ISL002` (for Windows users, use PuTTY) and navigate to `/data/quarantine`
+Once files are uploaded to input bucket, SSH into `CHS-ISL002` (for Windows users, use PuTTY) and navigate to `/data/quarantine`
 
 Follow the Basic Workflow outlined here: https://github.com/calhist/dam_workflow_scripts
 
