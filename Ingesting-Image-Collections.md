@@ -1,6 +1,6 @@
 ### Upload files
 
-Upload assets and MODS files to the input bucket, 704869648062-input, preferably via AWS S3 Management Console.
+Upload assets and MODS files to the input bucket, `704869648062-input`, preferably via AWS S3 Management Console, at `https://s3.console.aws.amazon.com/s3/buckets/704869648062-input/?region=us-west-1`
 
 Image folder should be named like the prefix of the digital IDs, e.g., `PC-RM-Stereos`; `PC-008`
 
