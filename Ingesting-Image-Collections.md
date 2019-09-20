@@ -1,6 +1,6 @@
 ### Upload files
 
-Upload images and MODS to "quarantine" server `CHS-ISL002`, preferably via the OwnCloud UI.
+Upload images and MODS to the input bucket, `704869648062-input`. preferably via the [AWS S3 Management Console](https://s3.console.aws.amazon.com/s3/buckets/704869648062-input/?region=us-west-1)
 
 Image folder should be named like the prefix of the digital IDs, e.g., `PC-RM-Stereos`; `PC-008`
 
