@@ -1,29 +1,29 @@
 ### Upload files
 
-Upload images and MODS to the AWS S3 input bucket, `704869648062-input`, preferably via the [AWS S3 Management Console.](https://s3.console.aws.amazon.com/s3/buckets/704869648062-input/?region=us-west-1)
+Upload files and MODS to the AWS S3 input bucket, `704869648062-input`, preferably via the [AWS S3 Management Console.](https://s3.console.aws.amazon.com/s3/buckets/704869648062-input/?region=us-west-1)
 
 Image folder should be named like the prefix of the digital IDs, e.g., `PC-RM-Stereos`; `PC-008`
 
 MODS folder should be named similarly, but with ".MODS" appended to the end, e.g., `PC-RM-Stereos.MODS`; `PC-008.MODS`
 
-### Bags created
-
 Once files are uploaded to the input bucket, bags are automatically created in the output bucket, `704869648062-output`.
 
 Review files in the [output bucket.](https://s3.console.aws.amazon.com/s3/buckets/704869648062-output/?region=us-west-1)
 
-Follow the Basic Workflow outlined here: https://github.com/calhist/dam_workflow_scripts
+### Copy bags to archive server
 
-This includes running the following scripts: `create-bags.sh`; `copy-to-archive.sh`; `copy-to-production.sh`
+SSH into the Islandora server `us-west-2.pem`, navigate to `/data/Collections.BATCH`. Run archive script to transfer collection to archive bucket, `704869648062-archive`.
 
+   ```bash
+   cd /data/Collections.BATCH
+   ./archive-collection.sh -c <collection_name.bags>
+   ```
 #### Cheatsheet
-    $ sudo -u www-data create-bags.sh -i collection_name
-    $ copy-to-archive.sh -i collection_name.bags
-    $ copy-to-production.sh -i collection_name.bags
+    $ ./archive-collection.sh -c <collection_name.bags>
 
 ### Create new collection
 
-In Islandora, create a new collection at the top-level of the repository: http://digitallibrary.californiahistoricalsociety.org/islandora
+In Islandora, create a new collection (usually at the top-level of the repository): http://digitallibrary.californiahistoricalsociety.org/islandora
 
 Go to Manage, then click **+ Add an object to this Collection**
 
@@ -45,11 +45,20 @@ Under Conditions, click on Islandora Collection Membership and select the new co
 
 ### Create ingest batch
 
-Once bags have been copied to production, SSH into the production server, `CHS-ISL001`, navigate to `/data/quarantine` and run the create-batch.sh script
+SSH into the Islandora server `us-west-2.pem`, navigate to `/data/Collections.BATCH`.
+
+Run script to get collection from archive bucket to Collections.BATCH directory.
+
+   ```bash
+   cd /data/Collections.BATCH
+   ./get-collection.sh -c <collection_name.bags>
+   ```
+Run the ./create-batch.sh script
 
 #### Cheatsheet
 
-    $ create-batch.sh -i collection_name.bags -c chs:collection_name -m islandora:sp_large_image_cmodel
+    $ ./get-collection.sh -c <collection_name.bags>
+    $ ./create-batch.sh -i <collection_name.bags> -c chs:collection_name -m islandora:sp_large_image_cmodel
 
 ### Process the batch
 
@@ -67,18 +76,6 @@ Once assets have been ingested, find a good representative thumbnail image for t
 
 Go to new collection, Manage > Collection > Regenerate child DC metadata > Regenerate DC metadata for all collection objects
 
-### Validate bags on Archive server
-
-Make sure the bags were successfully copied to the Archive server. 
-
-SSH into `CHS-ISL003` and navigate to `/data`
-
-Run:
-
-    $ validate-bags.sh -i collection_name.bags
-
-Look for any errors. If you do see an error, go back to the `copy-to-archive.sh` step and repeat.
-
 ### Cleanup
 
-Once assets are ingested in Production and successfully validated on the Archive server, we can delete them from the Quarantine server to free up space for the next collection. You can do this right from the OwnCloud UI.
+Once this process is complete, delete the collections from the input and output buckets in AWS S3. Likewise, delete collections bags and batches from the Collections.BATCH directory on the Islandora server. 
