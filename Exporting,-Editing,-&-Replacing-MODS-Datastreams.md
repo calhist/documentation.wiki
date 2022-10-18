@@ -62,7 +62,7 @@ Now you can upload the corrected MODS XML through the OwnCloud UI.
 
 Connect to Islandora server via SSH.
 
-     drush -u 1 islandora_datastream_replace --dsid=MODS --source=/data/quarantine--namespace=islandora
+     drush -u 1 islandora_datastream_replace --dsid=MODS --source=/data/quarantine --namespace=islandora
 
 ### Regenerate Dublin Core
 
