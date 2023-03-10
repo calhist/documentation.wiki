@@ -58,7 +58,7 @@ Run the ./create-batch.sh script
 #### Cheatsheet
 
     $ ./get-collection.sh -c <collection_name.bags>
-    $ ./create-batch.sh -i <collection_name.bags> -c chs:collection_name -m islandora:sp_large_image_cmodel
+    $ ./create-batch.sh -i <collection_name.bags> -c chs:<collection_namespace> -m islandora:sp_large_image_cmodel
 
 ### Process the batch
 
