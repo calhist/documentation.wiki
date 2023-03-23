@@ -1,4 +1,4 @@
-Hopefully our MODS records are so amazingly impeccable and flawless that you'll never have to follow this procedure. And for minor edits, you can use Islandora Find & Replace. But since we're running through this procedure to do cleanup on the two initial Islandora collections, we're documenting it here for posterity._
+Hopefully our MODS records are so amazingly impeccable and flawless that you'll never have to follow this procedure. And for minor edits, you can use Islandora Find & Replace. But since we're running through this procedure to do cleanup on the two initial Islandora collections, we're documenting it here for posterity.
 
 ## Tools
 
@@ -12,7 +12,7 @@ Connect to Islandora server via SSH.
 
 Following the instructions on the module repo page, type a command like so:
 
-`drush -u 1 islandora_datastream_export --target=/data/quarantine --query=YOUR_QUERY --dsid=MODS`
+`drush -u 1 islandora_datastream_export --target=/data/Collections.TODO --query=YOUR_QUERY --dsid=MODS`
 
 **Example:**
 
